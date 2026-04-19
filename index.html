@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Migrant Health Card: Your Health, Your Right</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0e7ff 0%, #f4f6f8 100%);
+      min-height: 100vh;
+    }
+    .gov-header {
+      background: #17408b;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 1em 2em;
+      border-bottom: 4px solid #ffcc00;
+      box-shadow: 0 2px 8px #0002;
+    }
+    .gov-logo {
+      width: 60px;
+      margin-right: 1.5em;
+    }
+    .gov-header h1 {
+      margin: 0;
+      font-size: 2em;
+      letter-spacing: 1px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .subtitle {
+      font-size: 1.1em;
+      color: #ffe066;
+      margin-top: 0.2em;
+    }
+    .nav-bar {
+      width: 100%;
+      background: #102c5a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      gap: 2em;
+      padding: 0.7em 0;
+      font-size: 1.1em;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px #0001;
+      position: relative;
+    }
+    .nav-bar span, .nav-bar a {
+      cursor: pointer;
+      transition: color 0.2s;
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+    }
+    .nav-bar span:hover, .nav-bar a:hover {
+      color: #ffcc00;
+    }
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding-bottom: 2em;
+    }
+    .container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 2em 1.5em 1.5em 1.5em;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #0001;
+      text-align: center;
+    }
+    .lang-select {
+      width: 100%;
+      margin-bottom: 1em;
+      padding: 0.5em;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 0.8em;
+      background: linear-gradient(90deg, #17408b 60%, #1976d2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1em;
+      cursor: pointer;
+      margin-bottom: 1em;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #0001;
+      transition: background 0.2s;
+    }
+    .login-btn:hover {
+      background: linear-gradient(90deg, #1976d2 60%, #17408b 100%);
+    }
+    .options {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.2em;
+    }
+    .option-link {
+      color: #17408b;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 1.05em;
+      margin: 0.5em 0;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    .option-link:hover {
+      color: #102c5a;
+    }
+    @media (max-width: 1100px) {
+      .sections { flex-direction: column; align-items: center; }
+      .section-card { max-width: 98vw; }
+    }
+    .gov-footer {
+      background: #17408b;
+      color: #fff;
+      text-align: center;
+      padding: 1em 0;
+      margin-top: 2em;
+      font-size: 1em;
+      border-top: 4px solid #ffcc00;
+      box-shadow: 0 -2px 8px #0001;
+    }
+    /* Modal styles */
+    .modal-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.3);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #0003;
+      padding: 2em 1.5em 1.5em 1.5em;
+      min-width: 300px;
+      max-width: 350px;
+      position: relative;
+      text-align: left;
+    }
+    .modal .close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.5em;
+      color: #17408b;
+      cursor: pointer;
+    }
+    .modal-choice-btns {
+      display: flex;
+      gap: 1em;
+      margin-bottom: 1em;
+      justify-content: center;
+    }
+    .modal-choice-btns button {
+      flex: 1;
+      padding: 0.7em;
+      background: #17408b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-weight: bold;
+    }
+    .modal-choice-btns button:hover {
+      background: #102c5a;
+    }
+    .modal form {
+      margin-top: 1em;
+    }
+    .modal label {
+      display: block;
+      margin-bottom: 0.3em;
+      color: #333;
+      font-weight: bold;
+    }
+    .modal input {
+      width: 100%;
+      padding: 0.5em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1em;
+      margin-bottom: 1em;
+    }
+    .modal button[type="submit"] {
+      width: 100%;
+      padding: 0.7em;
+      background: #17408b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 0.5em;
+      transition: background 0.2s;
+      font-weight: bold;
+    }
+    .modal button[type="submit"]:hover {
+      background: #102c5a;
+    }
+    .modal .success, .modal .error {
+      text-align: center;
+      margin-top: 1em;
+      font-weight: bold;
+    }
+    .modal .success { color: green; }
+    .modal .error { color: red; }
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropbtn {
+      background-color: #102c5a;
+      color: white;
+      padding: 0.7em 1.2em;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+    .dropbtn:hover {
+      background-color: #17408b;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      min-width: 200px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 1;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .dropdown-content ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .dropdown-content li {
+      padding: 0.8em 1.2em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dropdown-content li:hover {
+      background-color: #e0e7ff;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+    .about-section {
+      max-width: 700px;
+      margin: 3em auto 2em auto;
+      background: linear-gradient(90deg, #e3f2fd 60%, #bbdefb 100%);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px #17408b22;
+      padding: 2.5em 2em;
+      text-align: left;
+      border-left: 10px solid #17408b;
+    }
+  </style>
+</head>
+<body>
+  <div style="width:100%;background:#102c5a;color:#fff;padding:0.5em 0;text-align:center;font-size:1.3em;letter-spacing:1px;font-family:'Segoe UI', Arial, sans-serif;">
+    Migrant Health Card
+  </div>
+  <div style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;">
+    <svg width="100%" height="100%" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:100vh;width:100vw;">
+      <ellipse cx="720" cy="200" rx="700" ry="180" fill="#e3f2fd" opacity="0.5"/>
+      <ellipse cx="400" cy="700" rx="400" ry="120" fill="#bbdefb" opacity="0.4"/>
+      <ellipse cx="1200" cy="800" rx="300" ry="80" fill="#90caf9" opacity="0.3"/>
+    </svg>
+  </div>
+  <header class="gov-header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png" alt="India Emblem" class="gov-logo">
+    <div>
+      <h1 id="title">Migrant Health Card</h1>
+      <div class="subtitle" id="subtitle">Your Health, Your Right</div>
+    </div>
+    <div style="margin-left:auto;">
+      <select class="lang-select" id="langSelect" style="margin-right:10px; margin-top:5px;">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="bn">বাংলা</option>
+        <option value="ur">اردو</option>
+        <option value="te">తెలుగు</option>
+      </select>
+    </div>
+  </header>
+  <nav class="nav-bar" style="position:relative;">
+    <a href="index.html">🏠 Home</a>
+    <div class="dropdown">
+      <button class="dropbtn" id="featuresBtn">✨ Features</button>
+      <div class="dropdown-content">
+        <ul class="feature-list" style="margin:0;">
+          <li>Multi-language support for easy access</li>
+          <li>Secure user and admin login via modal</li>
+          <li>Apply for new health card online</li>
+          <li>QR code option for admin login</li>
+          <li>Mobile-friendly and accessible design</li>
+          <li>View latest reports and notices</li>
+          <li>AI surveillance and consumer history tracking</li>
+          <li>Register issues directly from dashboard</li>
+          <li>Profile management for users and admins</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropbtn" id="noticesBtn">📢 Notices</button>
+      <div class="dropdown-content">
+        <ul class="notice-list" style="margin:0;">
+          <li>Health card renewal window open from 1st Sept 2025</li>
+          <li>New COVID-19 guidelines issued for migrants</li>
+          <li>Beware of fraudulent calls regarding card updates</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropbtn" id="reportsBtn">📰 New Reports</button>
+      <div class="dropdown-content">
+        <ul class="notice-list" style="margin:0;">
+          <li>Migrant Health Card system update scheduled for 10th Sept 2025</li>
+          <li>Free health camps for migrants in October 2025</li>
+          <li>New medicine coverage added for card holders</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropbtn" id="helpBtn">❓ Help</button>
+      <div class="dropdown-content">
+        <ul style="margin:0;">
+          <li>For support, call <b>1800-XXX-XXXX</b></li>
+          <li>Email: <b>support@migranthealth.gov.in</b></li>
+          <li>Visit your nearest health center for assistance</li>
+        </ul>
+      </div>
+    </div>
+    <a href="download-card.html" style="background:#17408b;color:#fff;padding:0.5em 1em;border-radius:6px;">⬇️ Download Card</a>
+  </nav>
+  <!-- Tagline and Apply for Card below nav bar -->
+  <div style="width:100%;background:none;color:#03060b;padding:1em 0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;">
+    <span style="font-size:36px;margin-left:2em;">Empowering Migrants, Securing Health</span>
+    <a href="apply.html" class="option-link" style="color:rgb(239, 104, 8);text-decoration:underline;font-size:2em;margin-left:2em;margin-top:0.3em;" target="_blank">Apply for Card</a>
+  </div>
+  <!-- Move login content area to rightmost of website -->
+  <div class="main-content" style="display:flex;justify-content:flex-end;align-items:flex-start;min-height:60vh;">
+    <div class="container" style="max-width:600px;width:100%;margin:40px 2em 40px auto;text-align:center;">
+      <h2 style="color:#17408b;font-size:2em;margin-bottom:0.5em;text-align:center;">Login Portal</h2>
+      <div style="display:flex;justify-content:center;gap:2em;flex-wrap:wrap;">
+        <!-- User Login Card -->
+        <div style="flex:1;min-width:260px;background:#e3f2fd;border-radius:10px;box-shadow:0 2px 8px #17408b22;padding:2em 1.5em;margin-bottom:1em;">
+          <h3 style="color:#1976d2;text-align:center;">User Login</h3>
+          <form id="bigUserLoginForm">
+            <label for="bigCardOrMobile" style="font-weight:bold;">Card Number or Mobile Number</label>
+            <input type="text" id="bigCardOrMobile" style="width:100%;padding:0.7em;margin-bottom:1em;border-radius:4px;border:1px solid #ccc;" required>
+            <button type="button" id="sendOtpBtn" style="width:100%;padding:0.7em;background:#ff9800;color:#fff;border:none;border-radius:6px;font-size:1.1em;font-weight:bold;cursor:pointer;">Send OTP</button>
+            <div id="otpSection" style="margin-top:1em;display:none;">
+              <label for="bigOtp" style="font-weight:bold;">Enter OTP</label>
+              <input type="text" id="bigOtp" style="width:100%;padding:0.7em;margin-bottom:1em;border-radius:4px;border:1px solid #ccc;" required>
+              <button type="submit" id="userOtpLoginBtn" style="width:100%;padding:0.7em;background:#1976d2;color:#fff;border:none;border-radius:6px;font-size:1.1em;font-weight:bold;cursor:pointer;">Login</button>
+            </div>
+            <div class="error" id="bigUserError" style="color:red;margin-top:1em;display:none;"></div>
+          </form>
+        </div>
+        <!-- Admin Login Card -->
+        <div style="flex:1;min-width:260px;background:#e3f2fd;border-radius:10px;box-shadow:0 2px 8px #17408b22;padding:2em 1.5em;margin-bottom:1em;">
+          <h3 style="color:#1976d2;text-align:center;">Admin Login</h3>
+          <form id="bigAdminLoginForm">
+            <label for="bigAdminUserId" style="font-weight:bold;">Admin User ID</label>
+            <input type="text" id="bigAdminUserId" style="width:100%;padding:0.7em;margin-bottom:1em;border-radius:4px;border:1px solid #ccc;" required>
+            <label for="bigAdminPass" style="font-weight:bold;">Admin Password</label>
+            <input type="password" id="bigAdminPass" style="width:100%;padding:0.7em;margin-bottom:1em;border-radius:4px;border:1px solid #ccc;" required>
+            <button type="submit" id="bigAdminLoginBtn" style="width:100%;padding:0.7em;background:#1976d2;color:#fff;border:none;border-radius:6px;font-size:1.1em;font-weight:bold;cursor:pointer;">Login</button>
+            <div class="error" id="bigAdminError" style="color:red;margin-top:1em;display:none;"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-section" style="
+    max-width:700px;
+    margin:3em auto 2em auto;
+    background: linear-gradient(90deg, #e3f2fd 60%, #bbdefb 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px #17408b22;
+    padding: 2.5em 2em;
+    text-align: left;
+    border-left: 10px solid #17408b;
+  ">
+    <h2 style="color:#17408b; margin-top:0; font-size:2em;">About Us</h2>
+    <p style="color:#17408b; font-size:1.15em; margin-bottom:0;">
+      <strong>Migrant Health Card</strong> is a
+      <strong>Migrant Health Card</strong> is a government initiative dedicated to empowering migrant workers and their families with accessible, secure, and transparent healthcare services. Our portal provides a seamless experience for applying, managing, and utilizing health cards, ensuring every migrant has the right to quality healthcare, regardless of location or background. We believe in inclusivity, innovation, and support—making health a right, not a privilege.
+    </p>
+  </div>
+  <footer class="gov-footer">
+    <span>&copy; 2025 Government of Kerela. All Rights Reserved.</span>
+  </footer>
+  <!-- Login Modal -->
+  <div class="modal-bg" id="loginModalBg">
+    <div class="modal" id="loginModal">
+      <button class="close-btn" id="closeModalBtn">&times;</button>
+      <div id="loginPrompt" style="text-align:center; font-weight:bold; margin-bottom:1em;"></div>
+      <div id="loginChoiceBtns" class="modal-choice-btns">
+        <button id="chooseUserBtn">User</button>
+        <button id="chooseAdminBtn">Admin</button>
+      </div>
+      <form id="userForm" class="hidden">
+        <label for="cardOrMobile">Card Number or Mobile Number</label>
+        <input type="text" id="cardOrMobile" required>
+        <button type="submit" id="userLoginBtn">Login as User</button>
+        <div class="success hidden" id="userSuccess"></div>
+        <div class="error hidden" id="userError"></div>
+      </form>
+      <form id="adminForm" class="hidden">
+        <label for="adminUserId">Admin User ID</label>
+        <input type="text" id="adminUserId" required>
+        <label for="adminPass">Admin Password</label>
+        <input type="password" id="adminPass" required>
+        <button type="submit" id="adminLoginBtn">Login as Admin</button>
+        <div class="success hidden" id="adminSuccess"></div>
+        <div class="error hidden" id="adminError"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Features Modal -->
+  <div class="modal-bg hidden" id="featuresModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('featuresModal')">&times;</button>
+      <h2>✨ Features</h2>
+      <ul class="feature-list">
+        <li>Multi-language support for easy access</li>
+        <li>Secure user and admin login via modal</li>
+        <li>Apply for new health card online</li>
+        <li>QR code option for admin login</li>
+        <li>Mobile-friendly and accessible design</li>
+        <li>View latest reports and notices</li>
+        <li>AI surveillance and consumer history tracking</li>
+        <li>Register issues directly from dashboard</li>
+        <li>Profile management for users and admins</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Notices Modal -->
+  <div class="modal-bg hidden" id="noticesModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('noticesModal')">&times;</button>
+      <h2>📢 Notices</h2>
+      <ul class="notice-list">
+        <li>Health card renewal window open from 1st Sept 2025</li>
+        <li>New COVID-19 guidelines issued for migrants</li>
+        <li>Beware of fraudulent calls regarding card updates</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Reports Modal -->
+  <div class="modal-bg hidden" id="reportsModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('reportsModal')">&times;</button>
+      <h2>📰 New Reports</h2>
+      <ul class="notice-list">
+        <li>Migrant Health Card system update scheduled for 10th Sept 2025</li>
+        <li>Free health camps for migrants in October 2025</li>
+        <li>New medicine coverage added for card holders</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-bg hidden" id="helpModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal('helpModal')">&times;</button>
+      <h2>❓ Help</h2>
+      <ul>
+        <li>For support, call <b>1800-XXX-XXXX</b></li>
+        <li>Email: <b>support@migranthealth.gov.in</b></li>
+        <li>Visit your nearest health center for assistance</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Language translations (same as before)
+    const translations = {
+      en: {
+        title: "Migrant Health Card",
+        subtitle: "Your Health, Your Right",
+        cardOrMobile: "Card Number or Mobile Number",
+        userLogin: "Login as User",
+        adminLogin: "Login as Admin",
+        adminUserId: "Admin User ID",
+        adminPass: "Admin Password",
+        apply: "Apply for Health Card",
+        newReports: "New Reports",
+        userTab: "User Login",
+        adminTab: "Admin Login",
+        success: "Login successful!",
+        applySuccess: "Application submitted!",
+        error: "Please enter required details.",
+        qrAlert: "QR code scanning is not available in this demo.",
+        reportAlert: "No new reports at this time."
+      },
+      hi: {
+        title: "प्रवासी स्वास्थ्य कार्ड",
+        subtitle: "आपका स्वास्थ्य, आपका अधिकार",
+        cardOrMobile: "कार्ड नंबर या मोबाइल नंबर",
+        userLogin: "यूज़र लॉगिन",
+        adminLogin: "प्रशासक लॉगिन",        
+        adminUserId: "प्रशासक यूज़र आईडी",
+        adminPass: "प्रशासक पासवर्ड",
+        apply: "स्वास्थ्य कार्ड के लिए आवेदन करें",
+        newReports: "नई रिपोर्ट्स",
+        userTab: "यूज़र लॉगिन",
+        adminTab: "प्रशासक लॉगिन",
+        success: "लॉगिन सफल!",
+        applySuccess: "आवेदन सफलतापूर्वक जमा हुआ!",
+        error: "कृपया आवश्यक विवरण दर्ज करें।",
+        qrAlert: "QR कोड स्कैनिंग इस डेमो में उपलब्ध नहीं है।",
+        reportAlert: "इस समय कोई नई रिपोर्ट नहीं है।"
+      },
+      // ...other languages as before...
+    };
+
+    // Language switching
+    function setLang(lang) {
+      const t = translations[lang];
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('applyCard').textContent = t.apply;
+      document.getElementById('cardOrMobile').placeholder = t.cardOrMobile;
+      document.getElementById('userLoginBtn').textContent = t.userLogin;
+      document.getElementById('adminUserId').placeholder = t.adminUserId;
+      document.getElementById('adminPass').placeholder = t.adminPass;
+      document.getElementById('adminLoginBtn').textContent = t.adminLogin;
+    }
+    document.getElementById('langSelect').addEventListener('change', e => setLang(e.target.value));
+    setLang('en');
+
+    // Modal logic
+    const loginModalBg = document.getElementById('loginModalBg');
+    const mainLoginBtn = document.getElementById('mainLoginBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const loginChoiceBtns = document.getElementById('loginChoiceBtns');
+    const userForm = document.getElementById('userForm');
+    const adminForm = document.getElementById('adminForm');
+    const chooseUserBtn = document.getElementById('chooseUserBtn');
+    const chooseAdminBtn = document.getElementById('chooseAdminBtn');
+
+    mainLoginBtn.onclick = function() {
+      loginModalBg.style.display = 'flex';
+      loginChoiceBtns.style.display = 'flex';
+      userForm.classList.add('hidden');
+      adminForm.classList.add('hidden');
+      document.getElementById('loginPrompt').textContent = "Choose your login type:";
+    };
+    closeModalBtn.onclick = function() {
+      loginModalBg.style.display = 'none';
+      userForm.classList.add('hidden');
+      adminForm.classList.add('hidden');
+      loginChoiceBtns.style.display = 'flex';
+      document.getElementById('loginPrompt').textContent = "";
+    };
+    chooseUserBtn.onclick = function() {
+      userForm.classList.remove('hidden');
+      adminForm.classList.add('hidden');
+      loginChoiceBtns.style.display = 'none';
+      document.getElementById('loginPrompt').textContent = "Please enter your Card Number or Mobile Number to login.";
+    };
+    chooseAdminBtn.onclick = function() {
+      adminForm.classList.remove('hidden');
+      userForm.classList.add('hidden');
+      loginChoiceBtns.style.display = 'none';
+      document.getElementById('loginPrompt').textContent = "Please enter your Admin User ID and Password to login.";
+    };
+
+    // User login
+    userForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const val = document.getElementById('cardOrMobile').value.trim();
+      if(val) {
+        window.location.href = "customer-dashboard.html";
+      } else {
+        document.getElementById('userError').textContent = translations[document.getElementById('langSelect').value].error;
+        document.getElementById('userError').classList.remove('hidden');
+      }
+    });
+
+    // Admin login
+    adminForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userId = document.getElementById('adminUserId').value.trim();
+      const pass = document.getElementById('adminPass').value.trim();
+      if(userId && pass) {
+        window.location.href = "dashboard.html";
+      } else {
+        document.getElementById('adminError').textContent = translations[document.getElementById('langSelect').value].error;
+        document.getElementById('adminError').classList.remove('hidden');
+      }
+    });
+
+    // Close modal when clicking outside
+    loginModalBg.onclick = function(e) {
+      if(e.target === loginModalBg) closeModalBtn.onclick();
+    };
+
+    // Close other modals function
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Open features modal
+    document.getElementById('featuresBtn').onclick = function() {
+      document.getElementById('featuresModal').style.display = 'flex';
+    };
+
+    // Open notices modal
+    document.getElementById('noticesBtn').onclick = function() {
+      document.getElementById('noticesModal').style.display = 'flex';
+    };
+
+    // Open reports modal
+    document.getElementById('reportsBtn').onclick = function() {
+      document.getElementById('reportsModal').style.display = 'flex';
+    };
+
+    // Open help modal
+    document.getElementById('helpBtn').onclick = function() {
+      document.getElementById('helpModal').style.display = 'flex';
+    };
+
+    // Add nav bar login button logic
+    document.getElementById('navLoginBtn').onclick = function() {
+      mainLoginBtn.onclick();
+      setTimeout(() => {
+        document.getElementById('chooseUserBtn').click();
+      }, 100);
+    };
+
+    // Add nav bar login button logic for Admin
+    document.getElementById('navAdminLoginBtn').onclick = function() {
+      mainLoginBtn.onclick();
+      setTimeout(() => {
+        document.getElementById('chooseAdminBtn').click();
+      }, 100);
+    };
+
+    // User Login with OTP
+    const bigUserLoginForm = document.getElementById('bigUserLoginForm');
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const otpSection = document.getElementById('otpSection');
+    const bigUserError = document.getElementById('bigUserError');
+    let generatedOtp = "";
+
+    sendOtpBtn.onclick = function() {
+      const val = document.getElementById('bigCardOrMobile').value.trim();
+      if(val) {
+        // Simulate OTP send
+        generatedOtp = "123456"; // For demo, static OTP
+        otpSection.style.display = "block";
+        sendOtpBtn.disabled = true;
+        sendOtpBtn.textContent = "OTP Sent";
+        bigUserError.style.display = "none";
+      } else {
+        bigUserError.textContent = "Please enter Card Number or Mobile Number.";
+        bigUserError.style.display = "block";
+      }
+    };
+
+    bigUserLoginForm.onsubmit = function(e) {
+      e.preventDefault();
+      const enteredOtp = document.getElementById('bigOtp').value.trim();
+      if(enteredOtp === generatedOtp) {
+        window.location.href = "customer-dashboard.html";
+      } else {
+        bigUserError.textContent = "Invalid OTP. Please try again.";
+        bigUserError.style.display = "block";
+      }
+    };
+
+    // Admin Login
+    const bigAdminLoginForm = document.getElementById('bigAdminLoginForm');
+    const bigAdminError = document.getElementById('bigAdminError');
+    bigAdminLoginForm.onsubmit = function(e) {
+      e.preventDefault();
+      const userId = document.getElementById('bigAdminUserId').value.trim();
+      const pass = document.getElementById('bigAdminPass').value.trim();
+      if(userId && pass) {
+        window.location.href = "dashboard.html";
+      } else {
+        bigAdminError.textContent = "Please enter Admin User ID and Password.";
+        bigAdminError.style.display = "block";
+      }
+    };
+  </script>
+</body>
+</html>

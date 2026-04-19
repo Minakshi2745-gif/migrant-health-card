@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Migrant Health Card Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 2em;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #0001;
+    }
+    .dashboard-header {
+      text-align: center;
+      color: #17408b;
+      margin-bottom: 1em;
+    }
+    .dashboard-options {
+      display: flex;
+      gap: 2em;
+      justify-content: center;
+      margin-bottom: 2em;
+      flex-wrap: wrap;
+    }
+    .dashboard-option {
+      background: #f4f6f8;
+      border: 1px solid #17408b;
+      border-radius: 8px;
+      padding: 1em 2em;
+      cursor: pointer;
+      color: #17408b;
+      font-weight: bold;
+      transition: background 0.2s;
+      margin-bottom: 1em;
+    }
+    .dashboard-option:hover {
+      background: #e0e7ff;
+    }
+    .card-details, .consumer-history, .aiSurveillance, .profile-settings {
+      margin-top: 2em;
+      display: none;
+      background: #f9f9f9;
+      border-radius: 8px;
+      padding: 1em;
+      border: 1px solid #ccc;
+    }
+    .section-title {
+      color: #17408b;
+      font-size: 1.1em;
+      margin-bottom: 0.5em;
+    }
+    .profile-settings label {
+      display: block;
+      margin-top: 1em;
+    }
+    .profile-settings input {
+      width: 100%;
+      padding: 0.5em;
+      margin-top: 0.3em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .profile-settings button {
+      margin-top: 1em;
+      background: #17408b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.7em 1.5em;
+      cursor: pointer;
+    }
+    .profile-settings .success {
+      color: green;
+      margin-top: 1em;
+    }
+  </style>
+</head>
+<body>
+  <div style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;">
+    <svg width="100%" height="100%" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:100vh;width:100vw;">
+      <ellipse cx="720" cy="200" rx="700" ry="180" fill="#e3f2fd" opacity="0.5"/>
+      <ellipse cx="400" cy="700" rx="400" ry="120" fill="#bbdefb" opacity="0.4"/>
+      <ellipse cx="1200" cy="800" rx="300" ry="80" fill="#90caf9" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="dashboard-container">
+    <h2 class="dashboard-header" style="color:#17408b;">Welcome to Migrant Health Card Admin Dashboard</h2>
+    <p style="text-align:center;">Monitor card statistics, manage user profiles, and review health history and AI surveillance.</p>
+    <div class="dashboard-options">
+      <div class="dashboard-option" id="aiSurveillanceBtn">AI Surveillance</div>
+      <div class="dashboard-option" id="cardDetailsBtn">Show Card Details</div>
+      <div class="dashboard-option" id="profileSettingsBtn">Profile Settings</div>
+      <div class="dashboard-option" id="statisticsBtn">View Statistics</div>
+    </div>
+    <div class="aiSurveillance" id="aiSurveillance">
+      <div class="section-title">AI Surveillance</div>
+      <p>AI-powered monitoring is active for your health card. Alerts and health trends will be shown here.</p>
+      <ul>
+        <li>Last alert: No health issues detected.</li>
+        <li>Trend: Stable health status.</li>
+      </ul>
+    </div>
+    <div class="card-details" id="cardDetails">
+      <div class="section-title">Card Details</div>
+      <p><strong>Name:</strong> <span id="userName"></span></p>
+      <p><strong>Card Number:</strong> <span id="userCard"></span></p>
+      <p><strong>Mobile:</strong> <span id="userMobile"></span></p>
+      <p><strong>Status:</strong> <span id="userStatus"></span></p>
+      <button id="showHistoryBtn">Show Consumer History</button>
+    </div>
+    <div class="consumer-history" id="consumerHistory">
+      <div class="section-title">Consumer History</div>
+      <ul id="historyList"></ul>
+      <form id="addHistoryForm" style="margin-top:2em;">
+        <label>Date & Time</label>
+        <input type="datetime-local" id="historyDate" required>
+        <label>Medicine/Details</label>
+        <input type="text" id="historyMedicine" required>
+        <button type="submit">Add History</button>
+      </form>
+    </div>
+    <div class="profile-settings" id="profileSettings">
+      <div class="section-title">Profile Settings</div>
+      <form id="profileForm">
+        <label for="editName">Edit Name</label>
+        <input type="text" id="editName">
+        <label for="editMobile">Edit Mobile</label>
+        <input type="text" id="editMobile">
+        <button type="submit">Save Changes</button>
+        <div class="success" id="profileSuccess" style="display:none;">Profile updated!</div>
+      </form>
+    </div>
+    <div class="card-details" id="statistics" style="display:none;">
+      <div class="section-title">Statistics</div>
+      <ul>
+        <li>Total Cards Issued: 12,345</li>
+        <li>Active Users: 10,234</li>
+        <li>Pending Applications: 234</li>
+        <li>Issues Registered: 56</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-top:2em;">
+      <a href="index.html" style="color:#17408b; text-decoration:underline;">Logout / Back to Home</a>
+    </div>
+  </div>
+  <script>
+    // Simulated user data
+    let userData = {
+      name: "Ramesh Kumar",
+      card: "1234567890",
+      mobile: "9876543210",
+      status: "Active",
+      history: [
+        "01/09/2025: Visited Primary Health Center",
+        "15/08/2025: Received COVID-19 vaccination",
+        "10/07/2025: Annual health check-up"
+      ]
+    };
+
+    // Dashboard navigation
+    document.getElementById('aiSurveillanceBtn').onclick = function() {
+      document.getElementById('aiSurveillance').style.display = 'block';
+      document.getElementById('cardDetails').style.display = 'none';
+      document.getElementById('consumerHistory').style.display = 'none';
+      document.getElementById('profileSettings').style.display = 'none';
+      document.getElementById('statistics').style.display = 'none';
+    };
+    document.getElementById('cardDetailsBtn').onclick = function() {
+      document.getElementById('cardDetails').style.display = 'block';
+      document.getElementById('aiSurveillance').style.display = 'none';
+      document.getElementById('consumerHistory').style.display = 'none';
+      document.getElementById('profileSettings').style.display = 'none';
+      document.getElementById('statistics').style.display = 'none';
+      // Fill dynamic details
+      document.getElementById('userName').textContent = userData.name;
+      document.getElementById('userCard').textContent = userData.card;
+      document.getElementById('userMobile').textContent = userData.mobile;
+      document.getElementById('userStatus').textContent = userData.status;
+    };
+    document.getElementById('showHistoryBtn').onclick = function() {
+      document.getElementById('consumerHistory').style.display = 'block';
+      renderHistory();
+    };
+
+    function renderHistory() {
+      const historyList = document.getElementById('historyList');
+      historyList.innerHTML = "";
+      userData.history.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        historyList.appendChild(li);
+      });
+    }
+
+    document.getElementById('profileSettingsBtn').onclick = function() {
+      document.getElementById('profileSettings').style.display = 'block';
+      document.getElementById('aiSurveillance').style.display = 'none';
+      document.getElementById('cardDetails').style.display = 'none';
+      document.getElementById('consumerHistory').style.display = 'none';
+      document.getElementById('statistics').style.display = 'none';
+      document.getElementById('editName').value = userData.name;
+      document.getElementById('editMobile').value = userData.mobile;
+      document.getElementById('profileSuccess').style.display = 'none';
+    };
+    document.getElementById('profileForm').onsubmit = function(e) {
+      e.preventDefault();
+      userData.name = document.getElementById('editName').value;
+      userData.mobile = document.getElementById('editMobile').value;
+      document.getElementById('profileSuccess').style.display = 'block';
+      // Optionally update card details if open
+      if(document.getElementById('cardDetails').style.display === 'block') {
+        document.getElementById('userName').textContent = userData.name;
+        document.getElementById('userMobile').textContent = userData.mobile;
+      }
+    };
+    document.getElementById('addHistoryForm').onsubmit = function(e) {
+      e.preventDefault();
+      const date = document.getElementById('historyDate').value;
+      const medicine = document.getElementById('historyMedicine').value;
+      if(date && medicine) {
+        const formatted = `${new Date(date).toLocaleString()}: ${medicine}`;
+        userData.history.push(formatted);
+        renderHistory();
+        this.reset();
+      }
+    };
+    document.getElementById('statisticsBtn').onclick = function() {
+      document.getElementById('statistics').style.display = 'block';
+      document.getElementById('aiSurveillance').style.display = 'none';
+      document.getElementById('cardDetails').style.display = 'none';
+      document.getElementById('consumerHistory').style.display = 'none';
+      document.getElementById('profileSettings').style.display = 'none';
+    };
+  </script>
+</body>
+</html>

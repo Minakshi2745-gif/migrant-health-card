@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Download Health Card</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(120deg, #e0e7ff 0%, #f4f6f8 100%);
+      min-height: 100vh;
+    }
+    .gov-header {
+      background: #17408b;
+      color: #fff;
+      padding: 1em 2em;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 8px #0002;
+    }
+    .gov-header img {
+      width: 50px;
+      margin-right: 1em;
+    }
+    .gov-header h1 {
+      margin: 0;
+      font-size: 1.5em;
+    }
+    .gov-header div {
+      font-size: 1em;
+      color: #ffe066;
+    }
+    .download-container {
+      max-width: 400px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 2em;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #0001;
+      text-align: center;
+    }
+    .form-group { margin-bottom: 1em; text-align:left;}
+    label { display: block; margin-bottom: 0.3em; }
+    input {
+      width: 100%;
+      padding: 0.5em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1em;
+    }
+    button {
+      width: 100%;
+      padding: 0.7em;
+      background: #17408b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 0.5em;
+    }
+    button:hover { background: #102c5a; }
+    .success { color: green; margin-top: 1em; }
+    .error { color: red; margin-top: 1em; }
+    .card-print {
+      margin-top: 2em;
+      padding: 1.5em;
+      border: 2px solid #17408b;
+      border-radius: 10px;
+      background: #e3f2fd;
+      text-align: left;
+    }
+    .print-btn {
+      background: #388e3c;
+      margin-top: 1em;
+    }
+  </style>
+</head>
+<body style="background: linear-gradient(120deg, #e0e7ff 0%, #f4f6f8 100%); min-height:100vh;">
+<div style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;">
+  <svg width="100%" height="100%" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:100vh;width:100vw;">
+    <ellipse cx="720" cy="200" rx="700" ry="180" fill="#e3f2fd" opacity="0.5"/>
+    <ellipse cx="400" cy="700" rx="400" ry="120" fill="#bbdefb" opacity="0.4"/>
+    <ellipse cx="1200" cy="800" rx="300" ry="80" fill="#90caf9" opacity="0.3"/>
+  </svg>
+</div>
+  <header class="gov-header" style="background:#17408b;color:#fff;padding:1em 2em;display:flex;align-items:center;box-shadow:0 2px 8px #0002;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png" alt="India Emblem" style="width:50px;margin-right:1em;">
+    <div>
+      <h1 style="margin:0;font-size:1.5em;">Migrant Health Card Portal</h1>
+      <div style="font-size:1em;color:#ffe066;">Download Your Health Card</div>
+    </div>
+  </header>
+  <div class="download-container" style="margin-top:60px;">
+    <h2 style="color:#17408b;">Download Health Card</h2>
+    <p style="color:#555;margin-bottom:2em;">
+      Please verify your identity to download and print your health card.
+    </p>
+    <form id="verifyForm">
+      <div class="form-group">
+        <label for="cardNo">Card Number</label>
+        <input type="text" id="cardNo" required>
+      </div>
+      <div class="form-group">
+        <label for="otp">OTP</label>
+        <input type="text" id="otp" required>
+      </div>
+      <button type="submit">Verify & Download</button>
+    </form>
+    <div id="errorMsg" class="error" style="display:none;"></div>
+    <div id="cardSection" style="display:none;">
+      <div class="card-print" id="cardPrint" style="margin:2em auto;max-width:350px;background:#fff;">
+        <h3 style="color:#17408b;text-align:center;">Migrant Health Card</h3>
+        <hr>
+        <p><strong>Name:</strong> Ramesh Kumar</p>
+        <p><strong>Card Number:</strong> <span id="printCardNo"></span></p>
+        <p><strong>Mobile:</strong> 9876543210</p>
+        <p><strong>Status:</strong> Active</p>
+        <p><strong>Issued:</strong> 01/09/2025</p>
+        <hr>
+        <div style="text-align:center;">
+          <button class="print-btn" onclick="window.print()" style="background:#388e3c;color:#fff;">Print Health Card</button>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:2em;">
+      <a href="index.html" style="color:#17408b; text-decoration:underline;">← Back to Home</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById('verifyForm').onsubmit = function(e) {
+      e.preventDefault();
+      var cardNo = document.getElementById('cardNo').value.trim();
+      var otp = document.getElementById('otp').value.trim();
+      // Demo: Accept any non-empty values as valid
+      if(cardNo && otp) {
+        document.getElementById('errorMsg').style.display = 'none';
+        document.getElementById('verifyForm').style.display = 'none';
+        document.getElementById('cardSection').style.display = 'block';
+        document.getElementById('printCardNo').textContent = cardNo;
+      } else {
+        document.getElementById('errorMsg').textContent = "Please enter valid Card Number and OTP.";
+        document.getElementById('errorMsg').style.display = 'block';
+      }
+    };
+  </script>
+</body>
+</html>
